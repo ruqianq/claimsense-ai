@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.lock
-      - run: pytest
+      - run: python -m pytest
       - name: Evaluate all synthetic cases
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
