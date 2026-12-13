@@ -14,8 +14,9 @@ docker compose up --build
 
 The service is available at `http://localhost:8000`. Without `OPENAI_API_KEY`, it
 returns an explicit `route` fallback rather than pretending a model made a judgment.
-Set the key and, optionally, `OPENAI_MODEL` in the environment before starting the
-stack to enable the OpenAI Agents SDK evidence-review and coverage-judgment agents.
+Set the key and, optionally, `OPENAI_MODEL` (defaults to `gpt-5.2`) in the environment
+before starting the stack to enable the OpenAI Agents SDK evidence-review and
+coverage-judgment agents.
 
 The Compose file supplies `local-demo-token` for local synthetic use. Replace it with
 a unique `CLAIMSENSE_ADJUSTER_TOKEN` outside a disposable local demo. This token and

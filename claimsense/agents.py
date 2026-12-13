@@ -42,7 +42,7 @@ class ClaimJudge(Protocol):
 
 class AgentsSdkClaimJudge:
     def __init__(self) -> None:
-        model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+        model = os.getenv("OPENAI_MODEL", "gpt-5.2")
         self.evidence_agent = Agent(
             name="Claim evidence reviewer",
             instructions=EVIDENCE_REVIEW_INSTRUCTIONS,
