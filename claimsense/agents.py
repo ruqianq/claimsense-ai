@@ -17,9 +17,12 @@ decision, or invent evidence. Select only relevant policy IDs from the supplied 
 policy records and report every relevant discrepancy. Put non-blocking discrepancies in
 material_issues, including a clearly separated pre-existing estimate line when new damage
 is supported, or a small time difference when independent reports agree on date, location,
-and event. Use uncertainty only when missing or conflicting evidence prevents a confident
-first-pass outcome. Include relevant policy clauses or endorsements in relevant_policy_ids.
-Return the required structured output."""
+and event. Treat the supplied synthetic claim, policy, and document records as the complete
+record for this review. Do not infer missing information from fields that are simply absent,
+and do not invent hypothetical endorsements, corrections, report numbers, VIN requirements,
+or other documentation requirements. Use uncertainty only when the supplied record explicitly
+shows missing/unavailable required evidence or a material conflict. Include relevant policy
+clauses or endorsements in relevant_policy_ids. Return the required structured output."""
 
 COVERAGE_JUDGMENT_INSTRUCTIONS = """You are the coverage-judgment agent for a read-only,
 synthetic claims POC. Make a proposed first-pass decision using only this claim's supplied
@@ -36,15 +39,28 @@ Apply these outcome rules consistently:
 - Approve when the policy explicitly covers the reported loss, coverage is active, and
   the available claim evidence supports the event. For example, active comprehensive
   coverage plus an explicit theft clause and a police report corroborating theft support
-  approval; do not require unprovided photos or invent unresolved questions.
+  approval; do not require unprovided photos, VIN confirmation, report numbers, or invent
+  unresolved questions unless the retrieved policy text explicitly requires them.
 - Flag, not approve or route, when coverage and the core event are supported but a
   non-blocking discrepancy remains. Examples include a separate estimate line identified
   as pre-existing while photos support new loss damage, or reports differing by 15 minutes
   while agreeing on date, location, event, and supported damage. Do not include an explicitly
   pre-existing item in the covered loss or infer fraud from a small time difference alone.
-- Route only when an unresolved fact could change whether the reported event, cause,
-  vehicle, or damage is covered, or when essential policy wording/evidence is unavailable.
-- Deny only for an explicit applicable exclusion or deterministic lack-of-coverage result.
+- Route only when the supplied record explicitly shows an unresolved fact that could change
+  coverage, policy wording is ambiguous, or an endorsement is referenced but its text is
+  unavailable. Do not hypothesize an unreferenced endorsement, correction, or missing
+  document to avoid a decision.
+- Deny when declarations explicitly show required coverage is absent and a retrieved clause
+  excludes the loss without it, or when the policy schedule and a retrieved clause limit
+  coverage to a different, positively identified vehicle. Do not route merely because an
+  unreferenced endorsement or correction might hypothetically exist.
+
+For example, active comprehensive coverage plus an explicit theft clause and corroborating
+police/claim reports supports approval. Declarations showing required collision coverage is
+absent, together with a clause excluding collision without it, support denial. A policy
+schedule, claim evidence, and inspection that affirmatively establish different vehicles
+support denial when a clause limits coverage to scheduled vehicles. By contrast, an explicit
+reference to an endorsement whose text is unavailable requires routing.
 
 Return the required structured output."""
 

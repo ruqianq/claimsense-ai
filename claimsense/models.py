@@ -22,7 +22,10 @@ class EvidenceAssessment(BaseModel):
     uncertainty: str | None = Field(
         default=None,
         max_length=1000,
-        description="Blocking missing or conflicting evidence that requires routing.",
+        description=(
+            "Blocking evidence explicitly missing or conflicting in the supplied record; "
+            "do not infer hypothetical requirements or unreferenced endorsements."
+        ),
     )
 
 
@@ -32,7 +35,14 @@ class ModelJudgment(BaseModel):
     decision: Decision
     rationale: str = Field(min_length=12, max_length=1500)
     cited_policy_ids: list[str] = Field(min_length=1, max_length=8)
-    uncertainty: str | None = Field(default=None, max_length=1000)
+    uncertainty: str | None = Field(
+        default=None,
+        max_length=1000,
+        description=(
+            "Blocking evidence gap or conflict explicit in the supplied record; do not "
+            "speculate about unreferenced endorsements or documentation."
+        ),
+    )
 
 
 class DecisionResponse(BaseModel):
