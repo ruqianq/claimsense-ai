@@ -69,7 +69,7 @@ class AdjudicationService:
 
         try:
             assessment, judgment = await self._judge.judge(claim, records)
-            self._validate_judgment(assessment, judgment, records)
+            cited_policy_ids = self._validate_judgment(assessment, judgment, records)
         except (AgentUnavailable, InvalidAgentJudgment) as error:
             logger.error(
                 json.dumps(
@@ -86,7 +86,7 @@ class AdjudicationService:
             claim_id=claim_id,
             proposed_decision=judgment.decision,
             rationale=judgment.rationale,
-            cited_policy_ids=judgment.cited_policy_ids,
+            cited_policy_ids=cited_policy_ids,
             retrieved_policy_ids=retrieved_ids,
             uncertainty=judgment.uncertainty or assessment.uncertainty,
             decision_source="model",
@@ -97,7 +97,7 @@ class AdjudicationService:
         assessment: EvidenceAssessment,
         judgment: ModelJudgment,
         retrieved_records: list[dict[str, Any]],
-    ) -> None:
+    ) -> list[str]:
         retrieved_ids = {record["id"] for record in retrieved_records}
         clause_ids = {
             record["id"]
@@ -122,10 +122,18 @@ class AdjudicationService:
             raise InvalidAgentJudgment(
                 "Coverage judgment cited a policy record not selected by evidence review"
             )
-        if not cited_ids.issubset(clause_ids):
+        clause_citations = list(
+            dict.fromkeys(
+                policy_id
+                for policy_id in judgment.cited_policy_ids
+                if policy_id in clause_ids
+            )
+        )
+        if not clause_citations:
             raise InvalidAgentJudgment(
                 "Coverage judgment must cite a retrieved policy clause or endorsement"
             )
+        return clause_citations
 
     @staticmethod
     def _fallback(

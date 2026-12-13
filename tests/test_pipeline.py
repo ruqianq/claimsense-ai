@@ -77,6 +77,49 @@ async def test_model_decision_cites_only_retrieved_clause(store: SyntheticStore)
 
 
 @pytest.mark.asyncio
+async def test_mixed_policy_citations_keep_clause_ids_and_drop_declarations(
+    store: SyntheticStore,
+) -> None:
+    class MixedCitationJudge(SpyJudge):
+        async def judge(
+            self, claim: dict[str, Any], retrieved_records: list[dict[str, Any]]
+        ) -> tuple[EvidenceAssessment, ModelJudgment]:
+            assert claim["claim"]["id"] == "SYN-CLM-001"
+            clause = next(
+                record
+                for record in retrieved_records
+                if record["kind"] == "policy_clause"
+            )
+            declaration = next(
+                record
+                for record in retrieved_records
+                if record["kind"] == "policy_declarations"
+            )
+            cited_ids = [declaration["id"], clause["id"]]
+            return (
+                EvidenceAssessment(
+                    relevant_policy_ids=cited_ids,
+                    material_issues=[],
+                    uncertainty=None,
+                ),
+                ModelJudgment(
+                    decision="approve",
+                    rationale="The retrieved clause supports this proposed outcome.",
+                    cited_policy_ids=cited_ids,
+                    uncertainty=None,
+                ),
+            )
+
+    response = await AdjudicationService(store, MixedCitationJudge()).adjudicate(
+        "adjuster-001", "SYN-CLM-001"
+    )
+
+    assert response.decision_source == "model"
+    assert response.cited_policy_ids == ["POL-001-COL"]
+    assert set(response.cited_policy_ids) <= set(response.retrieved_policy_ids)
+
+
+@pytest.mark.asyncio
 async def test_out_of_period_result_is_deterministic_without_agent_call(
     store: SyntheticStore,
 ) -> None:
