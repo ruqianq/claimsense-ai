@@ -17,14 +17,18 @@ class EvidenceAssessment(BaseModel):
     )
     material_issues: list[str] = Field(
         max_length=8,
-        description="Non-blocking discrepancies that require an adjuster's attention.",
+        description=(
+            "Non-blocking discrepancies explicitly supported by supplied evidence; "
+            "absence of an optional estimate or repair amount is not a discrepancy."
+        ),
     )
     uncertainty: str | None = Field(
         default=None,
         max_length=1000,
         description=(
             "Blocking evidence explicitly missing or conflicting in the supplied record; "
-            "do not infer hypothetical requirements or unreferenced endorsements."
+            "do not infer hypothetical requirements, optional repair documents, or "
+            "unreferenced endorsements."
         ),
     )
 
@@ -39,8 +43,9 @@ class ModelJudgment(BaseModel):
         default=None,
         max_length=1000,
         description=(
-            "Blocking evidence gap or conflict explicit in the supplied record; do not "
-            "speculate about unreferenced endorsements or documentation."
+            "Blocking evidence gap or conflict explicit in the supplied record; optional "
+            "repair valuation is not a coverage blocker. Do not speculate about unreferenced "
+            "endorsements or documentation."
         ),
     )
 
