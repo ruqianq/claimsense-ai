@@ -57,7 +57,8 @@ async def run_evaluation() -> int:
             failures.append(
                 f"{case['id']}: expected={case['expected']['decision']} "
                 f"actual={response.proposed_decision} source={response.decision_source} "
-                f"citations={response.cited_policy_ids}"
+                f"citations={response.cited_policy_ids} "
+                f"rationale={response.rationale!r} uncertainty={response.uncertainty!r}"
             )
 
     denied_case = next(

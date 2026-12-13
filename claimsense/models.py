@@ -11,9 +11,19 @@ DecisionSource = Literal["deterministic", "model", "fallback"]
 class EvidenceAssessment(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
-    relevant_policy_ids: list[str] = Field(max_length=8)
-    material_issues: list[str] = Field(max_length=8)
-    uncertainty: str | None = Field(default=None, max_length=1000)
+    relevant_policy_ids: list[str] = Field(
+        max_length=8,
+        description="Retrieved policy clauses or endorsements relevant to the loss.",
+    )
+    material_issues: list[str] = Field(
+        max_length=8,
+        description="Non-blocking discrepancies that require an adjuster's attention.",
+    )
+    uncertainty: str | None = Field(
+        default=None,
+        max_length=1000,
+        description="Blocking missing or conflicting evidence that requires routing.",
+    )
 
 
 class ModelJudgment(BaseModel):
