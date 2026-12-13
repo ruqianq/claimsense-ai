@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claimsense-ai"
+version = "0.1.0"
+description = "Synthetic, evidence-grounded claims decision support POC"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.168.0",
+    "openai-agents==0.27.0",
+    "pydantic==2.14.4",
+    "uvicorn[standard]==0.56.0",
+]
+
+[project.optional-dependencies]
+dev = ["httpx==0.29.0", "pytest==9.2.0", "pytest-asyncio==1.5.0"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["claimsense*"]
+

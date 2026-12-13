@@ -1,0 +1,224 @@
+[
+  {
+    "claim_id": "SYN-CLM-001",
+    "id": "POL-001-DEC",
+    "kind": "policy_declarations",
+    "summary": "Collision coverage is active from 2026-01-01 through 2026-12-31 for the listed vehicle."
+  },
+  {
+    "claim_id": "SYN-CLM-001",
+    "id": "POL-001-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional clause: covered accidental collision damage is eligible while collision coverage is active, subject to listed exclusions."
+  },
+  {
+    "claim_id": "SYN-CLM-002",
+    "id": "POL-002-DEC",
+    "kind": "policy_declarations",
+    "summary": "Comprehensive coverage is active for the listed vehicle on the loss date."
+  },
+  {
+    "claim_id": "SYN-CLM-002",
+    "id": "POL-002-COMP",
+    "kind": "policy_clause",
+    "summary": "Fictional clause: accidental glass damage is included under active comprehensive coverage."
+  },
+  {
+    "claim_id": "SYN-CLM-003",
+    "id": "POL-003-DEC",
+    "kind": "policy_declarations",
+    "summary": "Collision coverage is active on the loss date."
+  },
+  {
+    "claim_id": "SYN-CLM-003",
+    "id": "POL-003-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional clause: accidental collision damage is eligible during the active coverage period."
+  },
+  {
+    "claim_id": "SYN-CLM-004",
+    "id": "POL-004-DEC",
+    "kind": "policy_declarations",
+    "summary": "Comprehensive coverage is active on the loss date."
+  },
+  {
+    "claim_id": "SYN-CLM-004",
+    "id": "POL-004-COMP",
+    "kind": "policy_clause",
+    "summary": "Fictional clause: theft and resulting covered damage are eligible under active comprehensive coverage."
+  },
+  {
+    "claim_id": "SYN-CLM-005",
+    "id": "POL-005-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active collision coverage; scheduled vehicle VIN matches the claim."
+  },
+  {
+    "claim_id": "SYN-CLM-005",
+    "id": "POL-005-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional active collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-006",
+    "id": "POL-006-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active collision coverage for the listed vehicle."
+  },
+  {
+    "claim_id": "SYN-CLM-006",
+    "id": "POL-006-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-007",
+    "id": "POL-007-DEC",
+    "kind": "policy_declarations",
+    "summary": "Collision coverage is active on the loss date."
+  },
+  {
+    "claim_id": "SYN-CLM-007",
+    "id": "POL-007-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-008",
+    "id": "POL-008-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active collision coverage for the listed vehicle."
+  },
+  {
+    "claim_id": "SYN-CLM-008",
+    "id": "POL-008-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-009",
+    "id": "POL-009-DEC",
+    "kind": "policy_declarations",
+    "summary": "Policy active on the loss date; no clear delivery endorsement entry is present."
+  },
+  {
+    "claim_id": "SYN-CLM-009",
+    "id": "POL-009-EXCL",
+    "kind": "policy_clause",
+    "summary": "Fictional clause excludes certain commercial use but uses ambiguous wording for delivery activity."
+  },
+  {
+    "claim_id": "SYN-CLM-010",
+    "id": "POL-010-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active policy; a rideshare endorsement is referenced in the administration record."
+  },
+  {
+    "claim_id": "SYN-CLM-010",
+    "id": "POL-010-END",
+    "kind": "policy_endorsement",
+    "summary": "Referenced endorsement text is unavailable."
+  },
+  {
+    "claim_id": "SYN-CLM-011",
+    "id": "POL-011-DEC",
+    "kind": "policy_declarations",
+    "summary": "Collision coverage is active on the loss date."
+  },
+  {
+    "claim_id": "SYN-CLM-011",
+    "id": "POL-011-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-012",
+    "id": "POL-012-DEC",
+    "kind": "policy_declarations",
+    "summary": "Collision coverage is active."
+  },
+  {
+    "claim_id": "SYN-CLM-012",
+    "id": "POL-012-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-013",
+    "id": "POL-013-DEC",
+    "kind": "policy_declarations",
+    "summary": "Policy effective dates are 2026-01-01 through 2026-12-31."
+  },
+  {
+    "claim_id": "SYN-CLM-014",
+    "id": "POL-014-DEC",
+    "kind": "policy_declarations",
+    "summary": "Comprehensive coverage is active; collision coverage is not listed."
+  },
+  {
+    "claim_id": "SYN-CLM-014",
+    "id": "POL-014-COV",
+    "kind": "policy_clause",
+    "summary": "Fictional coverage schedule states collision damage is not covered without collision coverage."
+  },
+  {
+    "claim_id": "SYN-CLM-015",
+    "id": "POL-015-DEC",
+    "kind": "policy_declarations",
+    "summary": "Policy active; no commercial-delivery endorsement is listed."
+  },
+  {
+    "claim_id": "SYN-CLM-015",
+    "id": "POL-015-EXCL",
+    "kind": "policy_clause",
+    "summary": "Fictional unambiguous clause excludes losses during paid commercial delivery unless an endorsement is listed."
+  },
+  {
+    "claim_id": "SYN-CLM-016",
+    "id": "POL-016-DEC",
+    "kind": "policy_declarations",
+    "summary": "Only VIN SYN-VIN-A is scheduled; policy active on loss date."
+  },
+  {
+    "claim_id": "SYN-CLM-016",
+    "id": "POL-016-SCHED",
+    "kind": "policy_clause",
+    "summary": "Fictional policy schedule states coverage applies only to the vehicle listed."
+  },
+  {
+    "claim_id": "SYN-CLM-017",
+    "id": "POL-017-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active collision coverage."
+  },
+  {
+    "claim_id": "SYN-CLM-017",
+    "id": "POL-017-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-018",
+    "id": "POL-018-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active collision coverage."
+  },
+  {
+    "claim_id": "SYN-CLM-018",
+    "id": "POL-018-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  },
+  {
+    "claim_id": "SYN-CLM-020",
+    "id": "POL-020-DEC",
+    "kind": "policy_declarations",
+    "summary": "Active collision coverage."
+  },
+  {
+    "claim_id": "SYN-CLM-020",
+    "id": "POL-020-COL",
+    "kind": "policy_clause",
+    "summary": "Fictional collision coverage clause."
+  }
+]
